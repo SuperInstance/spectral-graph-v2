@@ -49,7 +49,8 @@ impl NegativeSpace {
                     .collect();
                 let overlap = f_edges.intersection(&g_edges).count();
                 let total = f_edges.len().max(g_edges.len());
-                if total > 0 && overlap as f64 / total as f64 > 0.8 {
+                // Two graphs with no edges are the same pattern.
+                if total == 0 || overlap as f64 / total as f64 > 0.8 {
                     return true;
                 }
             }
@@ -61,7 +62,10 @@ impl NegativeSpace {
     pub fn deadband(&self, graph: &Graph) -> Vec<String> {
         let mut dirs = Vec::new();
         for f in &self.failures {
-            if f.graph.n() == graph.n() && f.cr_after < f.cr_before {
+            if f.graph.n() == graph.n()
+                && f.cr_after.partial_cmp(&f.cr_before) != Some(std::cmp::Ordering::Greater)
+                && f.cr_after != f.cr_before
+            {
                 dirs.push(f.attempted_action.clone());
             }
         }
