@@ -95,7 +95,9 @@ impl Graph {
         for i in 0..self.n {
             for j in 0..self.n {
                 if i == j {
-                    if d[i] > 0.0 { l[i][i] = 1.0; }
+                    if d[i] > 0.0 {
+                        l[i][i] = 1.0;
+                    }
                 } else if self.adj[i][j] > 0.0 {
                     let denom = (d[i] * d[j]).sqrt();
                     if denom > 0.0 {
@@ -121,7 +123,9 @@ impl Graph {
 
     /// Is the graph connected?
     pub fn is_connected(&self) -> bool {
-        if self.n == 0 { return true; }
+        if self.n == 0 {
+            return true;
+        }
         let mut visited = vec![false; self.n];
         let mut stack = vec![0];
         visited[0] = true;
@@ -212,7 +216,9 @@ impl Graph {
         // Simple LCG PRNG
         let mut state = seed;
         let mut rng = || -> f64 {
-            state = state.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+            state = state
+                .wrapping_mul(6364136223846793005)
+                .wrapping_add(1442695040888963407);
             (state >> 33) as f64 / (1u64 << 31) as f64
         };
         for i in 0..n {
@@ -237,10 +243,14 @@ impl Graph {
         let mut g = Graph::new(self.n - 1);
         let mut ri = 0;
         for i in 0..self.n {
-            if i == node { continue; }
+            if i == node {
+                continue;
+            }
             let mut rj = 0;
             for j in 0..self.n {
-                if j == node { continue; }
+                if j == node {
+                    continue;
+                }
                 if self.adj[i][j] > 0.0 {
                     g.add_edge(ri, rj, self.adj[i][j]);
                 }
@@ -258,7 +268,9 @@ impl Graph {
 /// Returns eigenvalues sorted ascending.
 pub fn eigenvalues(mat: &[Vec<f64>]) -> Vec<f64> {
     let n = mat.len();
-    if n == 0 { return vec![]; }
+    if n == 0 {
+        return vec![];
+    }
     let mut a = mat.to_vec();
     let tol = 1e-14;
     let max_iter = 100 * n * n;
@@ -278,7 +290,9 @@ pub fn eigenvalues(mat: &[Vec<f64>]) -> Vec<f64> {
                 }
             }
         }
-        if max_val < tol { break; }
+        if max_val < tol {
+            break;
+        }
 
         // Compute rotation angle
         let app = a[p][p];
@@ -322,10 +336,14 @@ pub fn eigenvalues(mat: &[Vec<f64>]) -> Vec<f64> {
 /// Returns (eigenvalues sorted ascending, eigenvectors as columns).
 pub fn eigen(mat: &[Vec<f64>]) -> (Vec<f64>, Vec<Vec<f64>>) {
     let n = mat.len();
-    if n == 0 { return (vec![], vec![]); }
+    if n == 0 {
+        return (vec![], vec![]);
+    }
     let mut a = mat.to_vec();
     let mut v = vec![vec![0.0; n]; n];
-    for i in 0..n { v[i][i] = 1.0; }
+    for i in 0..n {
+        v[i][i] = 1.0;
+    }
 
     let tol = 1e-14;
     let max_iter = 100 * n * n;
@@ -344,7 +362,9 @@ pub fn eigen(mat: &[Vec<f64>]) -> (Vec<f64>, Vec<Vec<f64>>) {
                 }
             }
         }
-        if max_val < tol { break; }
+        if max_val < tol {
+            break;
+        }
 
         let app = a[p][p];
         let aqq = a[q][q];
@@ -383,10 +403,12 @@ pub fn eigen(mat: &[Vec<f64>]) -> (Vec<f64>, Vec<Vec<f64>>) {
         }
     }
 
-    let mut pairs: Vec<(f64, Vec<f64>)> = (0..n).map(|i| {
-        let col: Vec<f64> = (0..n).map(|j| v[j][i]).collect();
-        (a[i][i], col)
-    }).collect();
+    let mut pairs: Vec<(f64, Vec<f64>)> = (0..n)
+        .map(|i| {
+            let col: Vec<f64> = (0..n).map(|j| v[j][i]).collect();
+            (a[i][i], col)
+        })
+        .collect();
     pairs.sort_by(|a, b| a.0.partial_cmp(&b.0).unwrap());
 
     let eigenvalues: Vec<f64> = pairs.iter().map(|p| p.0).collect();

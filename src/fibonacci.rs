@@ -10,7 +10,9 @@ pub fn fibonacci_cr_target() -> f64 {
 /// Generation 0: single node. Each generation adds nodes following Fibonacci growth,
 /// connecting new agents as bridges between the two largest sub-communities.
 pub fn fibonacci_team(n_generations: usize) -> Graph {
-    if n_generations == 0 { return Graph::new(1); }
+    if n_generations == 0 {
+        return Graph::new(1);
+    }
 
     // Fibonacci node counts: 1, 1, 2, 3, 5, 8, 13, ...
     let mut fib = vec![1usize, 1];
@@ -27,7 +29,9 @@ pub fn fibonacci_team(n_generations: usize) -> Graph {
 }
 
 fn build_fib_recursive(g: &mut Graph, start: usize, size: usize, fib: &[usize], gen: usize) {
-    if gen <= 1 || size <= 1 { return; }
+    if gen <= 1 || size <= 1 {
+        return;
+    }
 
     // Split into two Fibonacci sub-communities
     let _fib_k_minus_1 = fib[gen - 1];
@@ -37,7 +41,9 @@ fn build_fib_recursive(g: &mut Graph, start: usize, size: usize, fib: &[usize], 
     let left_size = fib_k_minus_2.min(size);
     let right_size = size.saturating_sub(left_size);
 
-    if left_size == 0 || right_size == 0 { return; }
+    if left_size == 0 || right_size == 0 {
+        return;
+    }
 
     // Build internal connectivity in each sub-community
     // Left group: complete graph for cohesion
@@ -77,7 +83,11 @@ pub fn grow_team(g: &Graph, new_agents: usize) -> Graph {
     let mut group_a: Vec<usize> = Vec::new();
     let mut group_b: Vec<usize> = Vec::new();
     for (i, &v) in fv.iter().enumerate() {
-        if v >= 0.0 { group_a.push(i); } else { group_b.push(i); }
+        if v >= 0.0 {
+            group_a.push(i);
+        } else {
+            group_b.push(i);
+        }
     }
 
     // Add new agents as bridges between groups
@@ -110,7 +120,8 @@ pub fn team_health(g: &Graph) -> f64 {
 /// Returns node indices in the "positive" partition.
 pub fn team_split_point(g: &Graph) -> Vec<usize> {
     let fv = fiedler_vector(g);
-    fv.iter().enumerate()
+    fv.iter()
+        .enumerate()
         .filter(|(_, &v)| v >= 0.0)
         .map(|(i, _)| i)
         .collect()

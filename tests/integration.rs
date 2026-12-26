@@ -7,8 +7,16 @@ fn complete_graph_eigenvalues() {
     // K_n has Laplacian eigenvalues: 0, n, n, ..., n
     let g = Graph::complete(4);
     let evals = core::eigenvalues(&g.laplacian());
-    assert!(evals[0].abs() < 1e-10, "First eigenvalue should be ~0, got {}", evals[0]);
-    assert!((evals[1] - 4.0).abs() < 1e-10, "Second eigenvalue should be 4, got {}", evals[1]);
+    assert!(
+        evals[0].abs() < 1e-10,
+        "First eigenvalue should be ~0, got {}",
+        evals[0]
+    );
+    assert!(
+        (evals[1] - 4.0).abs() < 1e-10,
+        "Second eigenvalue should be 4, got {}",
+        evals[1]
+    );
     assert!((evals[2] - 4.0).abs() < 1e-10);
     assert!((evals[3] - 4.0).abs() < 1e-10);
 }
@@ -37,10 +45,26 @@ fn star_graph_eigenvalues() {
     // S_4 (star with 4 nodes, 1 center + 3 leaves) eigenvalues: 0, 1, 1, 4
     let g = Graph::star(4);
     let evals = core::eigenvalues(&g.laplacian());
-    assert!(evals[0].abs() < 1e-10, "First eigenvalue should be ~0, got {}", evals[0]);
-    assert!((evals[3] - 4.0).abs() < 1e-10, "Largest eigenvalue should be 4, got {}", evals[3]);
-    assert!((evals[1] - 1.0).abs() < 1e-10, "Second eigenvalue should be 1, got {}", evals[1]);
-    assert!((evals[2] - 1.0).abs() < 1e-10, "Third eigenvalue should be 1, got {}", evals[2]);
+    assert!(
+        evals[0].abs() < 1e-10,
+        "First eigenvalue should be ~0, got {}",
+        evals[0]
+    );
+    assert!(
+        (evals[3] - 4.0).abs() < 1e-10,
+        "Largest eigenvalue should be 4, got {}",
+        evals[3]
+    );
+    assert!(
+        (evals[1] - 1.0).abs() < 1e-10,
+        "Second eigenvalue should be 1, got {}",
+        evals[1]
+    );
+    assert!(
+        (evals[2] - 1.0).abs() < 1e-10,
+        "Third eigenvalue should be 1, got {}",
+        evals[2]
+    );
 }
 
 // ---- Spectral measurements ----
@@ -72,7 +96,10 @@ fn fiedler_vector_positive_and_negative() {
 fn spectral_gap_positive_for_connected() {
     let g = Graph::cycle(5);
     let sg = spectral_gap(&g);
-    assert!(sg > 0.0, "Spectral gap should be positive for connected graph");
+    assert!(
+        sg > 0.0,
+        "Spectral gap should be positive for connected graph"
+    );
 }
 
 // ---- Alignment ----
@@ -82,7 +109,11 @@ fn alignment_identical_graphs() {
     let g1 = Graph::complete(4);
     let g2 = Graph::complete(4);
     let a = alignment_coefficient(&g1, &g2);
-    assert!((a - 1.0).abs() < 1e-10, "Identical graphs should align at 1.0, got {}", a);
+    assert!(
+        (a - 1.0).abs() < 1e-10,
+        "Identical graphs should align at 1.0, got {}",
+        a
+    );
 }
 
 #[test]
@@ -91,7 +122,11 @@ fn alignment_orthogonal_approx_zero() {
     let g1 = Graph::new(1);
     let g2 = Graph::complete(5);
     let a = alignment_coefficient(&g1, &g2);
-    assert!(a < 0.5, "Disparate graphs should have low alignment, got {}", a);
+    assert!(
+        a < 0.5,
+        "Disparate graphs should have low alignment, got {}",
+        a
+    );
 }
 
 // ---- Eigenvector centrality ----
@@ -103,7 +138,11 @@ fn centrality_star_center_highest() {
     // Center (node 0) should have highest centrality
     let center = cent[0];
     for i in 1..5 {
-        assert!(center > cent[i], "Center should have higher centrality than leaf {}", i);
+        assert!(
+            center > cent[i],
+            "Center should have higher centrality than leaf {}",
+            i
+        );
     }
 }
 
@@ -118,8 +157,12 @@ fn node_criticality_fiedler_node_drops_cr_more() {
     // Removing a middle node (2) should drop CR more than removing an end node (0)
     let crit_middle = node_criticality(&g, 2);
     let crit_end = node_criticality(&g, 0);
-    assert!(crit_middle > crit_end,
-        "Middle node criticality ({}) should exceed end node ({})", crit_middle, crit_end);
+    assert!(
+        crit_middle > crit_end,
+        "Middle node criticality ({}) should exceed end node ({})",
+        crit_middle,
+        crit_end
+    );
 }
 
 #[test]
@@ -131,7 +174,9 @@ fn edge_criticality_bridge_edge() {
     let mut _bridge_crit = 0.0_f64;
     for (i, j, _) in &edges {
         let c = edge_criticality(&g, *i, *j);
-        if c > max_crit { max_crit = c; }
+        if c > max_crit {
+            max_crit = c;
+        }
     }
     assert!(max_crit > 0.0, "Some edge should have positive criticality");
 }
@@ -144,8 +189,12 @@ fn gradient_step_increases_cr() {
     let cr_before = conservation_ratio(&g);
     g = gradient_step(&g, 0.1);
     let cr_after = conservation_ratio(&g);
-    assert!(cr_after >= cr_before - 1e-10,
-        "Gradient step should increase CR: {} -> {}", cr_before, cr_after);
+    assert!(
+        cr_after >= cr_before - 1e-10,
+        "Gradient step should increase CR: {} -> {}",
+        cr_before,
+        cr_after
+    );
 }
 
 #[test]
@@ -169,7 +218,11 @@ fn fibonacci_cr_converges_to_golden() {
         conservation_ratio(&g)
     };
     // Should be closer to 0.618 than 0.0 or 1.0
-    assert!(cr3 > 0.0, "Fibonacci team CR should be positive, got {}", cr3);
+    assert!(
+        cr3 > 0.0,
+        "Fibonacci team CR should be positive, got {}",
+        cr3
+    );
 }
 
 #[test]
@@ -183,7 +236,10 @@ fn fibonacci_team_health() {
 fn team_split_point_partition() {
     let g = Graph::path(6);
     let split = team_split_point(&g);
-    assert!(!split.is_empty(), "Split should be non-empty for connected graph");
+    assert!(
+        !split.is_empty(),
+        "Split should be non-empty for connected graph"
+    );
     assert!(split.len() < g.n(), "Split should be a proper subset");
 }
 
@@ -203,23 +259,33 @@ fn adaptive_stable_is_green() {
 fn adaptive_sudden_drop_is_red() {
     let mut at = AdaptiveThreshold::new(0.8);
     at.sensitivity = 5.0; // Higher sensitivity to detect sudden drops
-    // Feed stable then crash
-    for _ in 0..15 { at.update(0.8); }
+                          // Feed stable then crash
+    for _ in 0..15 {
+        at.update(0.8);
+    }
     let sig = at.update(0.0);
-    assert!(sig == Signal::Red, "Sudden drop should be Red, got {:?}", sig);
+    assert!(
+        sig == Signal::Red,
+        "Sudden drop should be Red, got {:?}",
+        sig
+    );
 }
 
 #[test]
 fn adaptive_drift_detection() {
     let mut at = AdaptiveThreshold::new(0.5);
-    for _ in 0..20 { at.update(0.5); }
+    for _ in 0..20 {
+        at.update(0.5);
+    }
     assert!(at.drift() < 0.1, "No drift expected for stable input");
 }
 
 #[test]
 fn adaptive_reset() {
     let mut at = AdaptiveThreshold::new(0.5);
-    for _ in 0..20 { at.update(0.8); }
+    for _ in 0..20 {
+        at.update(0.8);
+    }
     at.reset();
     assert!(at.history.is_empty(), "Reset should clear history");
 }
@@ -237,9 +303,15 @@ fn negative_space_record_and_avoid() {
         cr_before: 0.5,
         cr_after: 0.0,
     });
-    assert!(ns.avoid(&g, "remove edge"), "Should avoid action matching recorded failure");
+    assert!(
+        ns.avoid(&g, "remove edge"),
+        "Should avoid action matching recorded failure"
+    );
     let g_different = Graph::complete(4);
-    assert!(!ns.avoid(&g_different, "remove edge"), "Different graph shouldn't trigger avoid");
+    assert!(
+        !ns.avoid(&g_different, "remove edge"),
+        "Different graph shouldn't trigger avoid"
+    );
 }
 
 #[test]

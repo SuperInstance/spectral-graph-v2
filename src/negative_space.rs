@@ -18,7 +18,9 @@ pub struct NegativeSpace {
 
 impl NegativeSpace {
     pub fn new() -> Self {
-        NegativeSpace { failures: Vec::new() }
+        NegativeSpace {
+            failures: Vec::new(),
+        }
     }
 
     /// Record a failure for future avoidance.
@@ -31,12 +33,20 @@ impl NegativeSpace {
     pub fn avoid(&self, graph: &Graph, proposed_action: &str) -> bool {
         let action_lower = proposed_action.to_lowercase();
         for f in &self.failures {
-            if f.graph.n() == graph.n() && f.attempted_action.to_lowercase().contains(&action_lower) {
+            if f.graph.n() == graph.n() && f.attempted_action.to_lowercase().contains(&action_lower)
+            {
                 // Count matching edges between failure graph and current graph
-                let f_edges: std::collections::HashSet<(usize, usize)> = f.graph.edges()
-                    .iter().map(|(i, j, _)| (*i.min(j), *i.max(j))).collect();
-                let g_edges: std::collections::HashSet<(usize, usize)> = graph.edges()
-                    .iter().map(|(i, j, _)| (*i.min(j), *i.max(j))).collect();
+                let f_edges: std::collections::HashSet<(usize, usize)> = f
+                    .graph
+                    .edges()
+                    .iter()
+                    .map(|(i, j, _)| (*i.min(j), *i.max(j)))
+                    .collect();
+                let g_edges: std::collections::HashSet<(usize, usize)> = graph
+                    .edges()
+                    .iter()
+                    .map(|(i, j, _)| (*i.min(j), *i.max(j)))
+                    .collect();
                 let overlap = f_edges.intersection(&g_edges).count();
                 let total = f_edges.len().max(g_edges.len());
                 if total > 0 && overlap as f64 / total as f64 > 0.8 {

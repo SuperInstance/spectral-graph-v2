@@ -1,9 +1,9 @@
 /// Signal from adaptive threshold monitoring.
 #[derive(Debug, Clone, PartialEq)]
 pub enum Signal {
-    Green,   // CR within normal bounds
-    Yellow,  // CR drifting away from baseline
-    Red,     // CR significantly deviated — alarm
+    Green,  // CR within normal bounds
+    Yellow, // CR drifting away from baseline
+    Red,    // CR significantly deviated — alarm
 }
 
 /// Adaptive threshold that tracks CR baseline and detects anomalies.
@@ -58,7 +58,9 @@ impl AdaptiveThreshold {
 
     /// How much the baseline has drifted from the original value.
     pub fn drift(&self) -> f64 {
-        if self.history.is_empty() { return 0.0; }
+        if self.history.is_empty() {
+            return 0.0;
+        }
         (self.baseline_cr - self.history[0]).abs()
     }
 

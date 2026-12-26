@@ -1,13 +1,13 @@
-pub mod core;
-pub mod spectral;
-pub mod perturbation;
-pub mod fibonacci;
 pub mod adaptive;
+pub mod core;
+pub mod fibonacci;
 pub mod negative_space;
+pub mod perturbation;
+pub mod spectral;
 
-pub use core::{Graph, eigen, eigenvalues};
-pub use spectral::*;
-pub use perturbation::*;
-pub use fibonacci::*;
 pub use adaptive::{AdaptiveThreshold, Signal};
-pub use negative_space::{NegativeSpace, Failure};
+pub use core::{eigen, eigenvalues, Graph};
+pub use fibonacci::*;
+pub use negative_space::{Failure, NegativeSpace};
+pub use perturbation::*;
+pub use spectral::*;
