@@ -5,6 +5,7 @@ jobs:
   test:
     name: Test & lint (${{ matrix.rust }})
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
@@ -27,6 +28,7 @@ jobs:
   wasm:
     name: wasm32 build
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@master

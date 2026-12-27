@@ -1,6 +1,6 @@
 [package]
 name = "spectral-graph-v2"
-version = "0.2.0"
+version = "0.2.1"
 edition = "2021"
 description = "Spectral graph theory v2 — Fibonacci growth, adaptive thresholds, negative space learning. Pure Rust, zero deps."
 license = "MIT"
