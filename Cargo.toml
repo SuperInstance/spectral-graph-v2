@@ -7,6 +7,10 @@ license = "MIT"
 repository = "https://github.com/SuperInstance/spectral-graph-v2"
 readme = "README.md"
 
+homepage = "https://github.com/SuperInstance/spectral-graph-v2"
+documentation = "https://docs.rs/spectral-graph-v2"
+keywords = ["spectral", "graph", "math", "algorithms"]
+categories = ["mathematics", "algorithms"]
 [dependencies]
 
 [lib]
